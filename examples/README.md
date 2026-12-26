@@ -57,6 +57,10 @@ Agent-Airlock preserves `__signature__` and `__annotations__` so frameworks can 
 | [`hr_dismissal_escalation.py`](hr_dismissal_escalation.py) | Dismissal and discipline run only after a person approves that exact call, once (approval ledger; EU Quality Jobs Act proposal, not yet law) |
 | [`agt_policy_backend.py`](agt_policy_backend.py) | Airlock's argument contract as a policy backend inside Microsoft's Agent Governance Toolkit (`PolicyEvaluator.add_backend`). An example, not a shipped adapter; it needs the toolkit's pinned environment (`benchmarks/vs_agt/requirements-agt.txt`) |
 
+| [`capability_union_boundary.py`](capability_union_boundary.py) | `CapabilityPolicy` allow/deny union semantics: deny wins, allow-only intersection, empty-policy baseline |
+| [`escalation_threshold.py`](escalation_threshold.py) | `EscalationDetector` scores blocked calls (default threshold 5.0) and emits an `EscalationEvent` |
+| [`handle_capability.py`](handle_capability.py) | `Handle` capability tokens for sensitive values: mint, redeem, expire, revoke, single-use |
+| [`model_tier_budget.py`](model_tier_budget.py) | `ModelTierBudget` per-tier USD ceilings: warning, hard-stop, fail-closed unknown tiers |
 ### MCP Integration
 
 | File | Description |
@@ -80,6 +84,7 @@ Agent-Airlock preserves `__signature__` and `__annotations__` so frameworks can 
 | [`openai_agents_sdk_integration.py`](openai_agents_sdk_integration.py) | OpenAI Agents SDK | @function_tool, handoffs, manager pattern |
 | [`pydanticai_integration.py`](pydanticai_integration.py) | PydanticAI | @agent.tool, dependencies, structured outputs |
 | [`llamaindex_integration.py`](llamaindex_integration.py) | LlamaIndex | FunctionTool, ReActAgent, QueryEngineTool |
+| [`google_adk_integration.py`](google_adk_integration.py) | Google ADK | `AirlockToolset` as an ADK `BaseToolset`; validation before every tool call |
 | [`smolagents_integration.py`](smolagents_integration.py) | smolagents | CodeAgent, @tool decorator, E2B native |
 | [`anthropic_integration.py`](anthropic_integration.py) | Anthropic Claude | Tool schemas, programmatic tool calling |
 | [`anthropic_tool_registry.py`](anthropic_tool_registry.py) | Anthropic Messages API | `ToolRegistry` on hand-written `tool_use` blocks, no API key: masked output, refused tool, mistyped argument |
@@ -200,7 +205,7 @@ python examples/fastmcp_integration.py
 
 ## Need Help?
 
-- 📖 [Full Documentation](https://github.com/sattyamjain/agent-airlock#readme)
+- 📖 [Full Documentation](https://github.com/sattyamjjain/agent-airlock#readme)
 - 🔒 [Security Guide](../docs/SECURITY.md)
 - 🤝 [Compatibility Guide](../docs/COMPATIBILITY.md)
-- 🐛 [Report Issues](https://github.com/sattyamjain/agent-airlock/issues)
+- 🐛 [Report Issues](https://github.com/sattyamjjain/agent-airlock/issues)
